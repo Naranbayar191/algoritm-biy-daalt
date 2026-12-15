@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="UTF-8">
+<title>Хоолны цэс</title>
+<style>
+  body { font-family: Arial; text-align: center; background: #fff7ec; }
+  .card { display: inline-block; background: #fff; border: 2px solid #fb923c; border-radius: 12px; padding: 12px; margin: 8px; cursor: pointer; }
+  .emoji { font-size: 50px; }
+  #box { background: #fff; border: 2px solid #eadfca; border-radius: 12px; width: 300px; margin: 20px auto; padding: 15px; text-align: left; }
+  .green { background: #2e7d32; color: #fff; border: 0; border-radius: 6px; padding: 8px 12px; }
+  .red { background: #c0392b; color: #fff; border: 0; border-radius: 6px; padding: 8px 12px; }
+</style>
+</head>
+<body>
+
+<h1>🍽️ Хоолны цэс</h1>
+<p>Хоол дээр дарж захиална уу</p>
+<div id="menu"></div>
+
+<div id="box">
+  <h3>🛒 Таны захиалга</h3>
+  <div id="list">Одоогоор хоосон байна</div>
+  <p id="total"><b>Нийт: 0 ширхэг, 0₮</b></p>
+  <button class="green" onclick="zahialah()">✅ Захиалга өгөх</button>
+  <button class="red" onclick="tseverleh()">🗑️ Цэвэрлэх</button>
+</div>
+
+<script>
+  // 5 хоолыг array дотор хадгална
+  const foods = [
+    { name: "Хот дог", emoji: "🌭", price: 6000 },
+    { name: "Гоймон",  emoji: "🍝", price: 12000 },
+    { name: "Пицца",   emoji: "🍕", price: 25000 },
+    { name: "Бургер",  emoji: "🍔", price: 15000 },
+    { name: "Суши",    emoji: "🍣", price: 30000 }
+  ];
+  let orders = [];   // захиалсан хоолнууд
+
+  // for...of: хоол бүрийг цэсэнд харуулна
+  for (const f of foods) {
+    menu.innerHTML += `<div class="card" onclick="nemeh('${f.name}')">
+      <div class="emoji">${f.emoji}</div><b>${f.name}</b><br>${f.price}₮</div>`;
+  }
+
+  // хоол дээр дарахад захиалгад нэмнэ
+  function nemeh(name) {
+    orders.push(foods.find(f => f.name === name));
+    haruulah();
+  }
+
+  // forEach: захиалга болон нийт дүнг харуулна
+  function haruulah() {
+    let total = 0;
+    list.innerHTML = "";
+    orders.forEach(function (o) {
+      total += o.price;
+      list.innerHTML += o.emoji + " " + o.name + " - " + o.price + "₮<br>";
+    });
+    if (orders.length == 0) list.innerHTML = "Одоогоор хоосон байна";
+    document.getElementById("total").innerHTML = "<b>Нийт: " + orders.length + " ширхэг, " + total + "₮</b>";
+  }
+
+  // alert-ээр захиалгыг гаргана
+  function zahialah() {
+    if (orders.length == 0) { alert("Захиалга хоосон байна!"); return; }
+    let text = "Таны захиалга:\n";
+    for (const o of orders) text += o.emoji + " " + o.name + "\n";
+    alert(text + "Баярлалаа!");
+    tseverleh();
+  }
+
+  function tseverleh() {
+    orders = [];
+    haruulah();
+  }
+</script>
+
+</body>
+</html>
